@@ -1,0 +1,46 @@
+
+name: Harness Pipeline Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    name: Test OpenShift GitHub Runner
+    runs-on: [self-hosted, openshift]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Runner Details
+        run: |
+          echo "Hello from OpenShift GitHub Runner!"
+          echo "Runner hostname:"
+          hostname
+
+          echo "Operating System:"
+          uname -a
+
+      - name: Check Working Directory
+        run: |
+          pwd
+          ls -la
+
+      - name: Find Harness Pipelines
+        run: |
+          echo "Checking Harness folder..."
+
+          if [ -d "harness" ]; then
+            echo "Harness folder found!"
+            find harness -type f -name "*.yaml" -o -name "*.yml"
+          else
+            echo "Harness folder not found!"
+          fi
+
+      - name: Test Conversion Preparation
+        run: |
+          echo "================================"
+          echo "Harness to GitHub Actions"
+          echo "Conversion test environment ready!"
+          echo "================================"
