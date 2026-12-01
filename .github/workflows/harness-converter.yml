@@ -10,7 +10,7 @@ permissions:
 jobs:
   convert:
     name: Convert Harness Pipelines
-    runs-on: github-runner
+    runs-on: self-hosted
 
     steps:
       - name: Checkout Repository
