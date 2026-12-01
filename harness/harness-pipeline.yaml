@@ -1,0 +1,57 @@
+
+pipeline:
+  name: Sample_Harness_CI_Pipeline
+  identifier: sample_harness_ci
+  projectIdentifier: Demo_Project
+  orgIdentifier: Demo_Org
+
+  stages:
+    - stage:
+        name: Build
+        identifier: Build
+        type: CI
+        spec:
+          cloneCodebase: true
+
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Print Message
+                  identifier: Print_Message
+                  spec:
+                    shell: Bash
+                    command: |
+                      echo "Hello from Harness!"
+                      echo "Building application..."
+
+              - step:
+                  type: Run
+                  name: Build Application
+                  identifier: Build_App
+                  spec:
+                    shell: Bash
+                    command: |
+                      echo "Installing dependencies"
+                      echo "Building application"
+                      echo "Build completed successfully"
+
+    - stage:
+        name: Deploy
+        identifier: Deploy
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: Deployment
+                  identifier: Deployment
+                  spec:
+                    shell: Bash
+                    source:
+                      type: Inline
+                      spec:
+                        script: |
+                          echo "Deploying application..."
+                          echo "Deployment completed!"
