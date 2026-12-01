@@ -7,7 +7,7 @@ on:
 jobs:
   test-runner:
     name: Test OpenShift GitHub Runner
-    runs-on: [self-hosted, openshift]
+    runs-on: github-runner
 
     steps:
       - name: Checkout Repository
